@@ -1,0 +1,22 @@
+name : Web de BahiaNet
+on:
+  push:
+    branches: [main]
+  pull_reguest:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/chckout@v6
+
+      - name: Mostrar mensaje de bienvenida
+        run: echo "Bienvenido al sistema de formación de BahiaNet"
+
+      - name: comprobar la web
+        run: bash scripts/comprobar.sh
