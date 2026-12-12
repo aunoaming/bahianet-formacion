@@ -1,4 +1,4 @@
-name : Web de BahiaNet
+name: Web de BahiaNet
 on:
   push:
     branches: [main]
