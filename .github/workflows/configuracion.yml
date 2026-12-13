@@ -1,0 +1,26 @@
+name: Configuracion de formacion
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar URL_FORMACION
+        run: |
+          if [ -z "${URL_FORMACION}" ]; then
+            echo "ERROR: URL_FORMACION no está definida o está vacía"
+            exit 1
+          fi
+          echo "URL_FORMACION está definida correctamente"
+
+      - name: Comprobar TOKEN_FORMACION
+        run: |
+          if [ -z "${TOKEN_FORMACION}" ]; then
+            echo "ERROR: TOKEN_FORMACION no está definido o está vacío"
+            exit 1
+          fi
+          echo "TOKEN_FORMACION está definido correctamente"
+        env:
+          TOKEN_FORMACION: ${{ secrets.TOKEN_FORMACION }}
+          URL_FORMACION: ${{ vars.URL_FORMACION }}
